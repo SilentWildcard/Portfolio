@@ -73,3 +73,22 @@ console.log(
     "%c THE BOOK HAS BEEN OPENED. ",
     "background: #9e2638; color: white; padding: 10px; font-size: 14px;"
 );
+
+
+
+async function testSupabaseConnection() {
+    const { data, error } = await window.supabaseClient
+        .from("projects")
+        .select("id")
+        .limit(1);
+
+    if (error) {
+        console.error("Supabase connection failed:", error.message);
+        return;
+    }
+
+    console.log("Supabase connected successfully!");
+    console.log("Projects retrieved:", data);
+}
+
+testSupabaseConnection();
