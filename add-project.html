@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Case File | BSD Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="admin-container dashboard-container">
+
+        <p class="eyebrow">CLASSIFIED / NEW ENTRY</p>
+
+        <h1>Register <span>Case File.</span></h1>
+
+        <p class="admin-subtitle">
+            Enter the details of the project you wish to archive.
+        </p>
+
+        <a href="dashboard.html" class="project-link">
+            ← BACK TO CONTROL CENTRE
+        </a>
+
+        <form id="project-form">
+
+            <label for="project-title">PROJECT TITLE *</label>
+            <input type="text" id="project-title" required>
+
+            <label for="project-slug">PROJECT SLUG *</label>
+            <input type="text" id="project-slug" required
+                   placeholder="e.g. axiom-ems">
+
+            <label for="project-category">CATEGORY</label>
+            <input type="text" id="project-category">
+
+            <label for="project-description">DESCRIPTION</label>
+            <textarea id="project-description" rows="4"></textarea>
+
+            <label for="project-tech">TECH STACK</label>
+            <input type="text" id="project-tech"
+                   placeholder="HTML, CSS, JavaScript, Python">
+
+            <label for="project-status">PROJECT STATUS</label>
+            <select id="project-status">
+                <option value="Completed">Completed</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Prototype">Prototype</option>
+            </select>
+
+            <label for="project-cover">COVER IMAGE URL</label>
+            <input type="url" id="project-cover">
+
+            <label for="project-github">GITHUB URL</label>
+            <input type="url" id="project-github">
+
+            <label for="project-live">LIVE PROJECT URL</label>
+            <input type="url" id="project-live">
+
+            <label class="featured-option">
+                <input type="checkbox" id="project-featured">
+                Mark as featured project
+            </label>
+
+            <button type="submit" class="admin-login-btn">
+                SAVE PROJECT RECORD →
+            </button>
+
+            <p id="project-form-message"></p>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="add-project.js"></script>
+
+</body>
+</html>
