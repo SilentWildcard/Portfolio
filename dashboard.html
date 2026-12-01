@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive Control Centre | BSD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="admin-container dashboard-container">
+
+        <p class="eyebrow">CLASSIFIED / ADMINISTRATIVE DIVISION</p>
+
+        <h1>Archive <span>Control.</span></h1>
+
+        <p class="admin-subtitle">
+            Welcome to the records management terminal.
+        </p>
+
+        <div class="dashboard-stats">
+            <div>
+                <p class="eyebrow">DATABASE</p>
+                <h2>PROJECTS</h2>
+                <p>Supabase Archive</p>
+            </div>
+        </div>
+
+        <div class="dashboard-actions">
+            <button id="add-project-btn" class="admin-login-btn"
+                    onclick="window.location.href='add-project.html'">
+                + ADD NEW RECORD
+            </button>>
+
+            <button id="logout-btn" class="admin-login-btn">
+                LOG OUT
+            </button>
+
+
+            
+
+        </div>
+
+        <div id="dashboard-message"></div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
