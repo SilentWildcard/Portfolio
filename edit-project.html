@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Case File | BSD Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="admin-container dashboard-container">
+
+        <p class="eyebrow">CLASSIFIED / RECORD MODIFICATION</p>
+
+        <h1>Edit <span>Case File.</span></h1>
+
+        <p class="admin-subtitle">
+            Modify the details of an existing project record.
+        </p>
+
+        <a href="dashboard.html" class="project-link">
+            ← BACK TO CONTROL CENTRE
+        </a>
+
+        <form id="edit-project-form">
+
+            <label for="project-title">PROJECT TITLE *</label>
+            <input type="text" id="project-title" required>
+
+            <label for="project-slug">PROJECT SLUG *</label>
+            <input type="text" id="project-slug" required>
+
+            <label for="project-category">CATEGORY</label>
+            <input type="text" id="project-category">
+
+            <label for="project-description">DESCRIPTION</label>
+            <textarea id="project-description" rows="4"></textarea>
+
+            <label for="project-tech">TECH STACK</label>
+            <input type="text" id="project-tech">
+
+            <label for="project-status">PROJECT STATUS</label>
+            <select id="project-status">
+                <option value="Completed">Completed</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Prototype">Prototype</option>
+            </select>
+
+            <!-- PROJECT COVER IMAGE -->
+            <label for="edit-project-cover-file">PROJECT COVER IMAGE</label>
+
+            <input type="file"
+                   id="edit-project-cover-file"
+                   accept="image/*">
+
+            <input type="hidden"
+                   id="project-cover">
+
+            <div class="image-preview-container">
+                <img id="edit-project-image-preview"
+                     src=""
+                     alt="Current project cover"
+                     style="display: none;">
+            </div>
+
+            <p class="form-hint">
+                Select a new image to replace the existing cover.
+                Leave empty to keep the current image.
+            </p>
+
+            <label for="project-github">GITHUB URL</label>
+            <input type="url" id="project-github">
+
+            <label for="project-live">LIVE PROJECT URL</label>
+            <input type="url" id="project-live">
+
+            <label class="featured-option">
+                <input type="checkbox" id="project-featured">
+                Mark as featured project
+            </label>
+
+            <button type="submit" class="admin-login-btn">
+                UPDATE PROJECT RECORD →
+            </button>
+
+            <p id="edit-project-message"></p>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="edit-project.js"></script>
+
+</body>
+</html>
