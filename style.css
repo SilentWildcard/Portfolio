@@ -522,6 +522,13 @@ footer {
     transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
+.project-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
     .project-card:hover {
         transform: translateY(-6px);
         border-color: var(--crimson);
@@ -592,5 +599,197 @@ footer {
 .loading-message {
     color: var(--muted);
     letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+
+/* ===== ADMIN LOGIN ===== */
+
+.admin-container {
+    width: min(90%, 460px);
+    margin: 110px auto;
+    padding: 42px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+    .admin-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--crimson);
+    }
+
+    .admin-container h1 {
+        font-family: inherit;
+        font-size: 2.2rem;
+        margin: 18px 0;
+    }
+
+        .admin-container h1 span {
+            color: var(--crimson);
+        }
+
+.admin-subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+#admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    #admin-login-form label {
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        margin-top: 12px;
+    }
+
+    #admin-login-form input {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        padding: 14px;
+        color: var(--text);
+        outline: none;
+        font: inherit;
+    }
+
+        #admin-login-form input:focus {
+            border-color: var(--crimson);
+        }
+
+.admin-login-btn {
+    margin-top: 22px;
+    padding: 15px;
+    background: var(--crimson);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+    .admin-login-btn:hover {
+        opacity: 0.8;
+        transform: translateY(-2px);
+    }
+
+#login-message {
+    font-size: 0.85rem;
+    color: var(--crimson);
+    margin-top: 8px;
+}
+
+/* ===== DASHBOARD ===== */
+
+.dashboard-container {
+    width: min(90%, 700px);
+}
+
+.dashboard-stats {
+    margin: 35px 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+
+    .dashboard-stats h2 {
+        margin: 12px 0;
+        letter-spacing: 2px;
+    }
+
+    .dashboard-stats p:last-child {
+        color: var(--muted);
+        font-size: 0.85rem;
+    }
+
+.dashboard-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+    .dashboard-actions button {
+        flex: 1;
+        min-width: 180px;
+    }
+
+#dashboard-message {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ===== PROJECT MANAGEMENT FORM ===== */
+
+.project-form-section {
+    margin-top: 45px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+    .project-form-section h2 {
+        margin: 15px 0 30px;
+    }
+
+        .project-form-section h2 span {
+            color: var(--crimson);
+        }
+
+#project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    #project-form label {
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        margin-top: 12px;
+    }
+
+    #project-form input:not([type="checkbox"]),
+    #project-form textarea,
+    #project-form select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font: inherit;
+        outline: none;
+    }
+
+        #project-form input:focus,
+        #project-form textarea:focus,
+        #project-form select:focus {
+            border-color: var(--crimson);
+        }
+
+    #project-form textarea {
+        resize: vertical;
+    }
+
+    #project-form .featured-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+#project-form-message {
+    color: var(--muted);
     font-size: 0.85rem;
 }
