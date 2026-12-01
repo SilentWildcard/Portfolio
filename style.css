@@ -793,3 +793,212 @@ footer {
     color: var(--muted);
     font-size: 0.85rem;
 }
+
+
+/* ===== ADMIN PROJECT RECORDS ===== */
+
+.records-section {
+    margin-top: 50px;
+}
+
+    .records-section h2 {
+        margin: 15px 0 25px;
+    }
+
+        .records-section h2 span {
+            color: var(--crimson);
+        }
+
+#admin-project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.admin-project-card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: 0.3s ease;
+}
+
+    .admin-project-card:hover {
+        border-color: var(--crimson);
+        transform: translateY(-4px);
+    }
+
+    .admin-project-card h3 {
+        margin: 15px 0;
+    }
+
+    .admin-project-card p {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 9px 0;
+    }
+
+
+/* =========================================
+   BSD ARCHIVES — EDIT PROJECT PAGE
+========================================= */
+
+#edit-project-form {
+    width: 100%;
+    max-width: 750px;
+    margin: 40px auto 0;
+    padding: 35px;
+    background: rgba(15, 15, 19, 0.85);
+    border: 1px solid rgba(160, 45, 60, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    /* Form labels */
+
+    #edit-project-form > label {
+        color: #c9a5a5;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        margin-top: 12px;
+    }
+
+    /* Text fields, dropdown and textarea */
+
+    #edit-project-form input:not([type="checkbox"]),
+    #edit-project-form textarea,
+    #edit-project-form select {
+        width: 100%;
+        padding: 14px 16px;
+        background: #111116;
+        color: #e8e1e1;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 5px;
+        outline: none;
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        /* Focus effects */
+
+        #edit-project-form input:focus,
+        #edit-project-form textarea:focus,
+        #edit-project-form select:focus {
+            border-color: #a32f42;
+            box-shadow: 0 0 0 2px rgba(163, 47, 66, 0.12);
+        }
+
+    /* Textarea */
+
+    #edit-project-form textarea {
+        resize: vertical;
+        min-height: 120px;
+        line-height: 1.6;
+    }
+
+    /* Dropdown */
+
+    #edit-project-form select {
+        cursor: pointer;
+    }
+
+    /* Featured checkbox */
+
+    #edit-project-form .featured-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+        color: #d4caca;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+    }
+
+        #edit-project-form .featured-option input {
+            accent-color: #a32f42;
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+    /* Update button */
+
+    #edit-project-form .admin-login-btn {
+        width: 100%;
+        margin-top: 15px;
+        padding: 16px;
+        background: #842738;
+        color: #fff;
+        border: 1px solid #a33a4d;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        #edit-project-form .admin-login-btn:hover {
+            background: #a33348;
+            box-shadow: 0 5px 20px rgba(163, 47, 66, 0.2);
+            transform: translateY(-2px);
+        }
+
+/* Status message */
+
+#edit-project-message {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #c9a5a5;
+    text-align: center;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    #edit-project-form {
+        padding: 22px 18px;
+        margin-top: 25px;
+    }
+
+    .dashboard-container h1 {
+        font-size: 2rem;
+    }
+
+    #edit-project-form input:not([type="checkbox"]),
+    #edit-project-form textarea,
+    #edit-project-form select {
+        padding: 12px;
+    }
+}
+
+/* EDIT PROJECT IMAGE PREVIEW */
+#edit-project-image-preview {
+    display: none;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+#edit-project-cover-file {
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+
+#edit-project-form .form-hint {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 8px;
+    line-height: 1.5;
+}
