@@ -50,8 +50,21 @@
                 <option value="Prototype">Prototype</option>
             </select>
 
-            <label for="project-cover">COVER IMAGE URL</label>
-            <input type="url" id="project-cover">
+            <label for="project-cover-file">Project Cover Image</label>
+
+            <input type="file"
+                   id="project-cover-file"
+                   accept="image/*">
+
+            <input type="hidden"
+                   id="project-cover">
+
+            <div class="image-preview-container">
+                <img id="project-image-preview"
+                     src=""
+                     alt="Project image preview"
+                     style="display: none; max-width: 300px; width: 100%;">
+            </div>
 
             <label for="project-github">GITHUB URL</label>
             <input type="url" id="project-github">
