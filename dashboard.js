@@ -95,6 +95,7 @@ async function initializeDashboard() {
     if (!isAdmin) return;
 
     await loadAdminProjects();
+await loadAdminAchievements();
 }
 
 initializeDashboard();
@@ -154,7 +155,132 @@ document.getElementById("admin-project-list").addEventListener("click", async (e
             return;
         }
 
-        alert("Project deleted successfully!");
+               alert("Project deleted successfully!");
         loadAdminProjects();
     }
 });
+
+        
+// ===== LOAD ACHIEVEMENT RECORDS =====
+
+async function loadAdminAchievements() {
+    const achievementList =
+        document.getElementById("admin-achievement-list");
+
+    achievementList.innerHTML =
+        '<p class="loading-message">Retrieving achievement records...</p>';
+
+    const { data, error } = await window.supabaseClient
+        .from("achievements")
+        .select("*")
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Achievement loading error:", error);
+        achievementList.innerHTML =
+            '<p>Unable to retrieve achievement records.</p>';
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        achievementList.innerHTML =
+            '<p>No achievement records found.</p>';
+        return;
+    }
+
+    achievementList.innerHTML = data.map((achievement, index) => `
+        <article class="admin-project-card">
+
+            <p class="project-number">
+                DISTINCTION / ${String(index + 1).padStart(2, "0")}
+            </p>
+
+            <h3>${escapeHTML(achievement.title)}</h3>
+
+            <p>${escapeHTML(achievement.event)}</p>
+
+            <p>RECOGNITION: ${escapeHTML(achievement.recognition)}</p>
+
+            <p>YEAR: ${escapeHTML(achievement.achievement_year || "Not specified")}</p>
+
+           
+             <div class="admin-project-actions">
+
+                <button class="edit-achievement-btn"
+                 data-id="${escapeHTML(achievement.id)}">
+                  EDIT RECORD
+                </button>
+
+                 <button class="delete-achievement-btn"
+                  data-id="${escapeHTML(achievement.id)}">
+                   DELETE RECORD
+                 </button>
+                 </div>
+
+
+        </article>
+    `).join("");
+}
+
+// ===== ADD ACHIEVEMENT NAVIGATION =====
+
+document.getElementById("add-achievement-btn").addEventListener("click", () => {
+    window.location.href = "add-achievement.html";
+});
+
+
+// ===== DELETE ACHIEVEMENT =====
+
+document.getElementById("admin-achievement-list")
+    .addEventListener("click", async (event) => {
+
+        const deleteButton =
+            event.target.closest(".delete-achievement-btn");
+
+        if (!deleteButton) return;
+
+        const achievementId = deleteButton.dataset.id;
+
+        const confirmDelete = confirm(
+            "Are you sure you want to permanently delete this achievement?"
+        );
+
+        if (!confirmDelete) return;
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = "DELETING...";
+
+        const { error } = await window.supabaseClient
+            .from("achievements")
+            .delete()
+            .eq("id", achievementId);
+
+        if (error) {
+            console.error(error);
+            alert("Deletion failed: " + error.message);
+            deleteButton.disabled = false;
+            deleteButton.textContent = "DELETE RECORD";
+            return;
+        }
+
+        alert("Achievement deleted successfully!");
+
+        await loadAdminAchievements();
+    });
+
+    // ===== EDIT ACHIEVEMENT =====
+
+document.getElementById("admin-achievement-list")
+    .addEventListener("click", (event) => {
+
+        const editButton =
+            event.target.closest(".edit-achievement-btn");
+
+        if (!editButton) return;
+
+        const achievementId = editButton.dataset.id;
+
+        window.location.href =
+            `edit-achievement.html?id=${encodeURIComponent(achievementId)}`;
+    });
