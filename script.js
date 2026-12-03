@@ -177,24 +177,31 @@ async function loadProjects() {
                 </div>
 
                 <div class="project-links">
-                    ${githubURL ? `
-                        <a class="project-link"
-                           href="${escapeHTML(githubURL)}"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            GITHUB ↗
-                        </a>
-                    ` : ""}
 
-                    ${liveURL ? `
-                        <a class="project-link"
-                           href="${escapeHTML(liveURL)}"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            LIVE PROJECT ↗
-                        </a>
-                    ` : ""}
-                </div>
+    <a class="project-link"
+       href="project-details.html?id=${encodeURIComponent(project.id)}">
+        OPEN CASE FILE →
+    </a>
+
+    ${githubURL ? `
+        <a class="project-link"
+           href="${escapeHTML(githubURL)}"
+           target="_blank"
+           rel="noopener noreferrer">
+            GITHUB ↗
+        </a>
+    ` : ""}
+
+    ${liveURL ? `
+        <a class="project-link"
+           href="${escapeHTML(liveURL)}"
+           target="_blank"
+           rel="noopener noreferrer">
+            LIVE PROJECT ↗
+        </a>
+    ` : ""}
+
+</div>
 
             </article>
         `;
@@ -205,3 +212,181 @@ async function loadProjects() {
 
 // Load projects when the page is ready
 loadProjects();
+
+
+
+/* ===== BSD SHIMMERING STAR TRAIL ===== */
+
+const starCanvas = document.getElementById("star-trail");
+const starCtx = starCanvas.getContext("2d");
+
+let stars = [];
+let lastStarTime = 0;
+
+function resizeStarCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+
+    starCanvas.width = innerWidth * dpr;
+    starCanvas.height = innerHeight * dpr;
+    starCanvas.style.width = innerWidth + "px";
+    starCanvas.style.height = innerHeight + "px";
+
+    starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resizeStarCanvas();
+window.addEventListener("resize", resizeStarCanvas);
+
+document.addEventListener("pointermove", (e) => {
+    const now = performance.now();
+    if (now - lastStarTime < 12) return;
+
+    lastStarTime = now;
+
+    // Main shimmering particles
+    for (let i = 0; i < 2; i++) {
+        stars.push({
+            x: e.clientX + (Math.random() - 0.5) * 12,
+            y: e.clientY + (Math.random() - 0.5) * 12,
+            size: Math.random() * 2.5 + 0.7,
+            life: 1,
+            decay: Math.random() * 0.012 + 0.012,
+            driftX: (Math.random() - 0.5) * 1.5,
+            driftY: (Math.random() - 0.5) * 1.5,
+            phase: Math.random() * Math.PI * 2,
+            type: "particle"
+        });
+    }
+
+    // Occasional shooting star
+    if (Math.random() > 0.72) {
+        stars.push({
+            x: e.clientX,
+            y: e.clientY,
+            size: Math.random() * 2 + 1,
+            life: 1,
+            decay: 0.018,
+            driftX: -2.5,
+            driftY: -2,
+            phase: 0,
+            type: "streak"
+        });
+    }
+
+    // Occasional sparkle burst
+    if (Math.random() > 0.94) {
+        for (let i = 0; i < 5; i++) {
+            const angle = Math.random() * Math.PI * 2;
+
+            stars.push({
+                x: e.clientX,
+                y: e.clientY,
+                size: Math.random() * 2 + 1,
+                life: 1,
+                decay: 0.025,
+                driftX: Math.cos(angle) * 2,
+                driftY: Math.sin(angle) * 2,
+                phase: Math.random() * 6,
+                type: "particle"
+            });
+        }
+    }
+});
+
+function drawSparkle(x, y, size, alpha) {
+    starCtx.save();
+    starCtx.globalAlpha = alpha;
+    starCtx.strokeStyle = "#ffffff";
+    starCtx.lineWidth = 0.8;
+    starCtx.shadowBlur = 15;
+    starCtx.shadowColor = "#c7d9ff";
+
+    starCtx.beginPath();
+    starCtx.moveTo(x - size * 2, y);
+    starCtx.lineTo(x + size * 2, y);
+    starCtx.moveTo(x, y - size * 2);
+    starCtx.lineTo(x, y + size * 2);
+    starCtx.stroke();
+
+    starCtx.restore();
+}
+
+function animateStars() {
+    starCtx.clearRect(0, 0, innerWidth, innerHeight);
+
+    const now = performance.now() * 0.004;
+
+    stars.forEach(star => {
+        star.life -= star.decay;
+        star.x += star.driftX;
+        star.y += star.driftY;
+
+        const shimmer = 0.55 + Math.sin(now + star.phase) * 0.45;
+        const alpha = Math.max(0, star.life * shimmer);
+
+        starCtx.save();
+        starCtx.globalAlpha = alpha;
+        starCtx.fillStyle = "#e8efff";
+        starCtx.shadowBlur = star.type === "streak" ? 22 : 16;
+        starCtx.shadowColor = "#a8c5ff";
+
+        if (star.type === "streak") {
+            const gradient = starCtx.createLinearGradient(
+                star.x, star.y,
+                star.x - 35, star.y - 25
+            );
+
+            gradient.addColorStop(0, "#ffffff");
+            gradient.addColorStop(1, "transparent");
+
+            starCtx.strokeStyle = gradient;
+            starCtx.lineWidth = star.size;
+            starCtx.beginPath();
+            starCtx.moveTo(star.x, star.y);
+            starCtx.lineTo(star.x - 35, star.y - 25);
+            starCtx.stroke();
+        } else {
+            starCtx.beginPath();
+            starCtx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+            starCtx.fill();
+
+            if (star.size > 2 && star.life > 0.45) {
+                drawSparkle(star.x, star.y, star.size, alpha);
+            }
+        }
+
+        starCtx.restore();
+    });
+
+    stars = stars.filter(star => star.life > 0);
+
+    requestAnimationFrame(animateStars);
+}
+
+animateStars();
+
+
+/* =====================================
+   BSD — FLASHLIGHT CONTROLLER
+===================================== */
+
+document.querySelectorAll(".torch-section").forEach(section => {
+    const character = section.querySelector(".character-reveal");
+
+    if (!character) return;
+
+    section.addEventListener("pointermove", (event) => {
+        const rect = section.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        character.style.setProperty("--torch-x", `${x}px`);
+        character.style.setProperty("--torch-y", `${y}px`);
+    });
+
+    section.addEventListener("pointerleave", () => {
+        character.style.setProperty("--torch-x", "-500px");
+        character.style.setProperty("--torch-y", "-500px");
+    });
+});
