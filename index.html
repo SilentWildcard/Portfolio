@@ -15,6 +15,12 @@
 
 <body>
 
+
+    <canvas id="star-trail" aria-hidden="true"></canvas>
+
+
+
+
     <div class="noise"></div>
 
     <header class="navbar">
@@ -36,7 +42,8 @@
 
     <main>
 
-        <section class="hero" id="home">
+        <section class="hero torch-section" id="home">
+            <div class="character-reveal character-home"></div>
 
             <div class="hero-content">
                 <p class="eyebrow">PERSONAL ARCHIVE — NO. 001</p>
@@ -92,8 +99,8 @@
         </section>
 
 
-        <section class="about" id="about">
-
+        <section class="about torch-section" id="about">
+            <div class="character-reveal character-about"></div>
             <p class="eyebrow">01 / PERSONNEL RECORD</p>
 
             <div class="about-container">
@@ -146,7 +153,8 @@
         </section>
 
 
-        <section class="projects" id="projects">
+        <section class="projects torch-section" id="projects">
+            <div class="character-reveal character-projects"></div>
 
             <p class="eyebrow">02 / CLASSIFIED RECORDS</p>
 
@@ -162,13 +170,34 @@
 
         </section>
 
-        <section class="skills" id="skills">
+        <section class="skills torch-section" id="skills">
+            <div class="character-reveal character-skills"></div>
             <p class="eyebrow">03 / CAPABILITIES</p>
             <h2>My <span>Abilities.</span></h2>
         </section>
 
-        <section class="contact" id="contact">
-            <p class="eyebrow">04 / ESTABLISH CONNECTION</p>
+
+        <section class="achievements torch-section" id="achievements">
+            <div class="character-reveal character-achievements"></div>
+
+            <p class="eyebrow">04 / RECORDS OF DISTINCTION</p>
+
+            <h2>Notable <span>Achievements.</span></h2>
+
+            <div class="achievements-container" id="public-achievements">
+
+                <p class="loading-message">
+                    Retrieving classified records...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="contact torch-section" id="contact">
+            <div class="character-reveal character-contact"></div>
+            <p class="eyebrow">05 / ESTABLISH CONNECTION</p>
             <h2>Every story needs <span>another reader.</span></h2>
         </section>
 
@@ -180,6 +209,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
+    <script src="achievements.js"></script>
     <script src="script.js"></script>
 
 </body>
