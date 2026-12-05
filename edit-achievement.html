@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Achievement | BSD Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <p class="eyebrow">CLASSIFIED / PERSONNEL RECORDS</p>
+
+        <h1>Edit <span>Distinction.</span></h1>
+
+        <p class="admin-subtitle">
+            Modify an existing achievement record.
+        </p>
+
+        <form id="edit-achievement-form">
+
+            <label for="achievement-title">ACHIEVEMENT TITLE</label>
+            <input type="text" id="achievement-title" required>
+
+            <label for="achievement-event">EVENT / ORGANISATION</label>
+            <input type="text" id="achievement-event" required>
+
+            <label for="achievement-recognition">RECOGNITION</label>
+            <input type="text" id="achievement-recognition" required>
+
+            <label for="achievement-description">DESCRIPTION</label>
+            <textarea id="achievement-description"></textarea>
+
+            <label for="achievement-year">YEAR</label>
+            <input type="number" id="achievement-year"
+                   min="2000" max="2100">
+
+            <label for="achievement-order">DISPLAY ORDER</label>
+            <input type="number" id="achievement-order"
+                   min="0" value="0">
+
+            <button type="submit" class="admin-login-btn">
+                UPDATE RECORD →
+            </button>
+
+            <p id="achievement-message"></p>
+
+        </form>
+
+        <button type="button" class="admin-login-btn"
+                onclick="window.location.href='dashboard.html'">
+            ← BACK TO CONTROL CENTRE
+        </button>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="edit-achievement.js"></script>
+
+</body>
+</html>

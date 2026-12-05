@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Achievement | BSD Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <p class="eyebrow">CLASSIFIED / PERSONNEL RECORDS</p>
+
+        <h1>New <span>Distinction.</span></h1>
+
+        <p class="admin-subtitle">
+            Register a new achievement in the archive.
+        </p>
+
+        <form id="achievement-form">
+
+            <label for="achievement-title">ACHIEVEMENT TITLE</label>
+            <input type="text" id="achievement-title"
+                   placeholder="e.g. Code Voyage" required>
+
+            <label for="achievement-event">EVENT / ORGANISATION</label>
+            <input type="text" id="achievement-event"
+                   placeholder="e.g. GTBIT x DTU" required>
+
+            <label for="achievement-recognition">RECOGNITION</label>
+            <input type="text" id="achievement-recognition"
+                   placeholder="e.g. 2nd Position" required>
+
+            <label for="achievement-description">DESCRIPTION</label>
+            <textarea id="achievement-description"
+                      placeholder="Brief details about the achievement..."></textarea>
+
+            <label for="achievement-year">YEAR</label>
+            <input type="number" id="achievement-year"
+                   placeholder="e.g. 2026" min="2000" max="2100">
+
+            <label for="achievement-order">DISPLAY ORDER</label>
+            <input type="number" id="achievement-order"
+                   value="0" min="0">
+
+            <button type="submit" class="admin-login-btn">
+                ARCHIVE ACHIEVEMENT →
+            </button>
+
+            <p id="achievement-message"></p>
+
+        </form>
+
+        <button type="button" class="admin-login-btn"
+                onclick="window.location.href='dashboard.html'">
+            ← BACK TO CONTROL CENTRE
+        </button>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="add-achievement.js"></script>
+
+</body>
+</html>
