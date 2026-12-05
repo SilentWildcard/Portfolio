@@ -378,11 +378,15 @@ document.querySelectorAll(".torch-section").forEach(section => {
     section.addEventListener("pointermove", (event) => {
         const rect = section.getBoundingClientRect();
 
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
+        character.style.setProperty(
+            "--torch-x",
+            `${event.clientX - rect.left}px`
+        );
 
-        character.style.setProperty("--torch-x", `${x}px`);
-        character.style.setProperty("--torch-y", `${y}px`);
+        character.style.setProperty(
+            "--torch-y",
+            `${event.clientY - rect.top}px`
+        );
     });
 
     section.addEventListener("pointerleave", () => {
