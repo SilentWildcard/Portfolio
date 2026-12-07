@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="assets/images/favicon/favicon2.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificate Record | The Book</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="certificate-details.js" defer></script>
+</head>
+
+<body>
+
+    <main class="certificates-page">
+
+        <p class="eyebrow">CLASSIFIED / CERTIFICATE RECORD</p>
+
+        <h1 id="detail-title">Loading <span>Record.</span></h1>
+
+        <a href="certificates.html" class="back-link">
+            ← Return to Certificates Archive
+        </a>
+
+        <section class="certificate-detail-container">
+
+            <div id="detail-preview" class="certificate-detail-preview">
+                Loading certificate...
+            </div>
+
+            <div class="certificate-record">
+
+                <p class="eyebrow">RECORD INFORMATION / CLASSIFIED</p>
+
+                <h2 id="detail-name"></h2>
+
+                <div class="record-divider"></div>
+
+                <div class="record-field">
+                    <span>ISSUED BY</span>
+                    <p id="detail-issuer"></p>
+                </div>
+
+                <div class="record-field">
+                    <span>CATEGORY</span>
+                    <p id="detail-category"></p>
+                </div>
+
+                <div class="record-field">
+                    <span>ISSUE DATE</span>
+                    <p id="detail-date"></p>
+                </div>
+
+                <div class="record-field">
+                    <span>CERTIFICATE ID</span>
+                    <p id="detail-id"></p>
+                </div>
+
+                <div class="record-divider"></div>
+
+                <div class="record-description">
+                    <span>DESCRIPTION</span>
+                    <p id="detail-description"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
