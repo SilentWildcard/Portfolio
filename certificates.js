@@ -21,7 +21,8 @@ async function loadCertificates() {
             .from("certificates")
             .select("*")
             .eq("category", category)
-            .order("issue_date", { ascending: false });
+            .order("featured", { ascending: false })
+.order("issue_date", { ascending: false });
 
         if (error) {
             console.error("Certificate loading error:", error);
@@ -34,32 +35,59 @@ async function loadCertificates() {
             continue;
         }
 
-        container.innerHTML = data.map(certificate => `
-            <article class="certificate-card">
-                <div class="certificate-preview">
-                    <img
-                        src="${escapeCertificateHTML(certificate.image_url || "")}"
-                        alt="${escapeCertificateHTML(certificate.title)}"
-                        loading="lazy"
-                    >
-                </div>
+        
+container.innerHTML = data.map(certificate => `
+    <a href="certificate-details.html?id=${encodeURIComponent(certificate.id)}"
+       class="certificate-card-link">
 
-                <div class="certificate-info">
-                    <p class="eyebrow">${escapeCertificateHTML(certificate.category)}</p>
-                    <h3>${escapeCertificateHTML(certificate.title)}</h3>
-                    <p>${escapeCertificateHTML(certificate.issuer || "")}</p>
+        <article class="certificate-card ${certificate.featured ? "featured-certificate" : ""}">
 
-                    ${certificate.certificate_id ? `
-                        <p>Certificate ID: ${escapeCertificateHTML(certificate.certificate_id)}</p>
-                    ` : ""}
+            <div class="card-top">
+                <span>BSD ARCHIVES</span>
+                <span>RECORD / ${escapeCertificateHTML((certificate.category || "FILE").toUpperCase())}</span>
+            </div>
 
-                    ${certificate.issue_date ? `
-                        <p>${escapeCertificateHTML(certificate.issue_date)}</p>
-                    ` : ""}
-                </div>
-            </article>
-        `).join("");
-    }
+            <div class="certificate-preview">
+                <img
+                    src="${escapeCertificateHTML(certificate.image_url || "")}"
+                    alt="${escapeCertificateHTML(certificate.title)}"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="certificate-info">
+
+                <p class="eyebrow">
+                    ${escapeCertificateHTML(
+                        (certificate.subcategory || certificate.category || "CERTIFICATE")
+                        .replace(/_/g, " ").toUpperCase()
+                    )}
+                </p>
+
+                <h3>${escapeCertificateHTML(certificate.title)}</h3>
+
+                <p>${escapeCertificateHTML(certificate.issuer || "ISSUER NOT SPECIFIED")}</p>
+
+                ${certificate.certificate_id ? `
+                    <p>RECORD ID: ${escapeCertificateHTML(certificate.certificate_id)}</p>
+                ` : ""}
+
+                ${certificate.issue_date ? `
+                    <p>ISSUED: ${escapeCertificateHTML(certificate.issue_date)}</p>
+                ` : ""}
+
+            </div>
+
+            <div class="card-bottom">
+                <span>CLASSIFIED RECORD</span>
+                <span>THE BOOK</span>
+            </div>
+
+        </article>
+    </a>
+`).join("");
+
+}
 }
 
 function escapeCertificateHTML(value) {
