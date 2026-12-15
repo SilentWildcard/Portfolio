@@ -2753,3 +2753,18 @@ footer {
         color: var(--text) !important;
         text-decoration: none !important;
     }
+
+/* Contact and project icons */
+.project-link i,
+.contact-link i {
+    font-size: 1rem;
+    margin-right: 8px;
+    color: var(--crimson-light);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.project-link:hover i,
+.contact-link:hover i {
+    color: var(--text);
+    transform: translateY(-2px);
+}
