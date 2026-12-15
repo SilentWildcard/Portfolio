@@ -178,22 +178,22 @@ async function loadProjects() {
 
                 <div class="project-links">
 
-    <a class="project-link"
+    <a class="project-link project-link-details"
        href="project-details.html?id=${encodeURIComponent(project.id)}">
         OPEN CASE FILE →
     </a>
 
     ${githubURL ? `
-        <a class="project-link"
+        <a class="project-link project-link-github"
            href="${escapeHTML(githubURL)}"
            target="_blank"
            rel="noopener noreferrer">
-            GITHUB ↗
+            GITHUB REPOSITORY ↗
         </a>
     ` : ""}
 
     ${liveURL ? `
-        <a class="project-link"
+        <a class="project-link project-link-live"
            href="${escapeHTML(liveURL)}"
            target="_blank"
            rel="noopener noreferrer">
