@@ -188,7 +188,8 @@ async function loadProjects() {
            href="${escapeHTML(githubURL)}"
            target="_blank"
            rel="noopener noreferrer">
-            GITHUB REPOSITORY ↗
+            <i class="fa-brands fa-github"></i>
+GITHUB REPOSITORY ↗
         </a>
     ` : ""}
 
